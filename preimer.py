@@ -7,19 +7,31 @@ G = 6.67430e-11  # Constant de gravitació universal en m³/(kg·s²)
 m = 5.972e24  # Massa de la Terra en kg
 r0 = 1
 v0 = 1
-theta0 = 1
-omega0 = 1
+th0 = 1
+w0 = 1
 t = 0
-
+dt=0.1
+tmax =1000
 
 def F(r):
     return -G * M_sol * m / r**2
 
 
 
-
-for i in range(passos_t):
+r = [r0]
+w=[w0] 
+v = [v0]
+for t in range(tmax):
     t = t +dt
+    #primer el de v'
+    #K1v=dt*(1/m)*(F(r[t])+m*r[t]*w[t]**2) = ksv
+    v.append(v[t]+dt*(1/m)*(F(r[t])+m*r[t]*w[t]**2))
+
+    #ara fem les oimegas
+    K1w=dt*(-2*v[t]*(w[t]))/r[t]
+    k2w=dt*(-2*v[t]*(w[t]+K1w/2))/r[t]
+    w.append(w[t]+k2w)
+
     
 
 
