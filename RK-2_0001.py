@@ -27,7 +27,7 @@ plt.rcParams.update({
 })
 
 
-# Constants
+# Temps
 dt = 0.0001
 tmax = int(2*np.pi/dt) # una volta completa
 
@@ -72,7 +72,7 @@ with open("r_RK-2_0001.txt", "w") as output:
 with open("theta_RK-2_0001.txt", "w") as output:
     output.write(str(y3))
 
-# Coordenades cartesianes 
+# Coordenades cartesianes desnormalitzat
 x = np.array(y1)*np.cos(y3)*ri
 y = np.array(y1)*np.sin(y3)*ri
 
