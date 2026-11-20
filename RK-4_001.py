@@ -60,10 +60,10 @@ for t in range(tmax):
     K2 = np.array(f(y1[t]+K1[0]*dt/2,y2[t]+K1[1]*dt/2,y3[t]+K1[2]*dt/2,y4[t]+K1[3]*dt/2))
     K3 = np.array(f(y1[t]+K2[0]*dt/2,y2[t]+K2[1]*dt/2,y3[t]+K2[2]*dt/2,y4[t]+K2[3]*dt/2))
     K4 = np.array(f(y1[t]+K3[0]*dt,y2[t]+K3[1]*dt,y3[t]+K3[2]*dt,y4[t]+K3[3]*dt))
-    y1.append(y1[t]+(dt/6)*(K1[0]+2*K2[0]+2*K3[0]+K4[0]))
-    y2.append(y2[t]+(dt/6)*(K1[1]+2*K2[1]+2*K3[1]+K4[1]))
-    y3.append(y3[t]+(dt/6)*(K1[2]+2*K2[2]+2*K3[2]+K4[2]))
-    y4.append(y4[t]+(dt/6)*(K1[3]+2*K2[3]+2*K3[3]+K4[3]))
+    y1.append(float(y1[t]+(dt/6)*(K1[0]+2*K2[0]+2*K3[0]+K4[0])))
+    y2.append(float(y2[t]+(dt/6)*(K1[1]+2*K2[1]+2*K3[1]+K4[1])))
+    y3.append(float(y3[t]+(dt/6)*(K1[2]+2*K2[2]+2*K3[2]+K4[2])))
+    y4.append(float(y4[t]+(dt/6)*(K1[3]+2*K2[3]+2*K3[3]+K4[3])))
 
 
 # Guardar r en 1a volta

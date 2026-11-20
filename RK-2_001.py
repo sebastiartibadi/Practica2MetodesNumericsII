@@ -58,10 +58,10 @@ def f(y1,y2,y3,y4): return [y2,y1*y4**2-1/(y1**2),y4,-2*y2*y4/y1]
 for t in range(tmax):
     K1 = dt*np.array(f(y1[t],y2[t],y3[t],y4[t]))
     K2 = dt*np.array(f(y1[t]+K1[0]/2,y2[t]+K1[1]/2,y3[t]+K1[2]/2,y4[t]+K1[3]/2))
-    y1.append(y1[t]+K2[0])
-    y2.append(y2[t]+K2[1])
-    y3.append(y3[t]+K2[2])
-    y4.append(y4[t]+K2[3])
+    y1.append(float(y1[t]+K2[0]))
+    y2.append(float(y2[t]+K2[1]))
+    y3.append(float(y3[t]+K2[2]))
+    y4.append(float(y4[t]+K2[3]))
 
 
 # Guardar r en 1a volta
