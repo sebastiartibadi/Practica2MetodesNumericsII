@@ -26,6 +26,7 @@ E = n*tau # Comencem amb pi + n*tau per començar a l'afeli
 for i in range(100):
     E = E - (E + e*np.sin(E) - n*tau)/(1 + e*np.cos(E))
 
+
 # r(t) = a(1 + e*cos(E(t)))
 r = a*(1 + e*np.cos(E))
 
