@@ -107,10 +107,10 @@ ya = np.array(r_a001)*np.sin(th_a001)
 # Òrbita
 plt.figure(figsize=(10,8))
 
-plt.plot(x2001,y2001,linestyle="-", color="#CC4337",label=r"RK-2, $\Delta t = 0,001$")
-plt.plot(x20001,y20001,linestyle="-", color="#F5DA2C",label=r"RK-2, $\Delta t = 0,0001$")
-plt.plot(x4001,y4001,linestyle="-", color="#419F42",label=r"RK-4, $\Delta t = 0,001$")
-plt.plot(x40001,y40001,linestyle="-", color="#55A3BD",label=r"RK-4, $\Delta t = 0,0001$")
+plt.plot(x2001,y2001,linestyle="-",lw=6, color="#CC4337",label=r"RK-2, $\Delta t = 0,001$")
+plt.plot(x20001,y20001,linestyle="-",lw=5, color="#F5DA2C",label=r"RK-2, $\Delta t = 0,0001$")
+plt.plot(x4001,y4001,linestyle="-",lw=4, color="#419F42",label=r"RK-4, $\Delta t = 0,001$")
+plt.plot(x40001,y40001,linestyle="-",lw=3, color="#55A3BD",label=r"RK-4, $\Delta t = 0,0001$")
 plt.plot(xa,ya,linestyle="--", color="#373737",label="Funció analítica")
 plt.scatter(0,0,color="orange",s=180,zorder=3)
 
