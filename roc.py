@@ -3,26 +3,28 @@ import numpy as np
 from matplotlib.animation import FuncAnimation
 #definiexio els vecotrs unitaris
 q=np.pi/180 #factor per passar de graus a radiants
-e=23.44*q
-mhu=222*q
-theta=44*q
-beta=41.50157*q
+e=23.44*q #angle que està rotada la terra
+mhu=1.99*10**(-7) #velocitat terra respecta el sol s
+theta=7.2722*10**(-5) #velocitat angular que es mou la terra respecte ella mateixa s
+beta=41.50157*q #angle de latitiud
 alfa=np.linspace(0,np.pi/4,50)
 eta=np.linspace(0,np.pi/4,50)
-gamma=2.1038*q
+gamma=2.1038*q #angle de longitud
 temps= 365
+rt=6387*10**(3)
+rs= 109*rt
 
 #vector
 
 def r1(t):
-    return([np.cos(mhu*t)*np.cos(theta*t)-np.sin(mhu*t)*np.cos(e)*np.sin(theta*t),
-    np.sin(theta*t)*np.sin(mhu*t)+np.cos(mhu*t)*np.cos(e)*np.sin(theta*t),
-    np.sin(e)*np.cos(theta*t)])
+    return([np.cos(e)*(np.cos(mhu*t)*np.cos(theta*t)-np.sin(mhu*t)*np.sin(theta*t)),
+    np.sin(theta*t)*np.cos(mhu*t)-np.sin(mhu*t)*np.sin(theta*t),
+    np.sin(e)*(-np.cos(mhu*t)*np.cos(theta*t)-np.sin(mhu*t)*np.sin(theta*t))])
 
 
 r2=[np.cos(beta)*np.cos(gamma),np.cos(beta)*np.sin(gamma), np.sin(beta)]
 def n(x, y):
-    return([np.sin(x)*np.cos(y),np.sin(x)*np.sin(y),np.cos(x)])
+    return([np.sin(x-beta)*np.cos(y-gamma),np.sin(x-beta)*np.sin(y-gamma),np.cos(x-beta)])
 
 potencia_vector=[]
 def r (x,y):
@@ -31,16 +33,17 @@ def r (x,y):
 for j in range(temps):
     for t in alfa:
         for i in eta:
-            res=r(n(t,i),np.array(r1(j))-np.array(r2))
-            
+            v=rs*np.array(r1(j))-rt*np.array(r2) #mòdul per nomrlitzar despres el r
+            vnorm=v/np.linalg.norm(v)
+            res=r(n(t,i),vnorm)
             point =[t,i, res]
             potencia_vector.append(point)
 
 potencia_vector = np.array(potencia_vector)
 
-print("hola")
-print(np.shape(potencia_vector))
-print(np.shape(potencia_vector[0]))
+print(np.max(potencia_vector[:, 2]))
+print(np.min(potencia_vector[:, 2]))
+
 
 P=potencia_vector[:,2].reshape(temps,len(alfa),len(eta))
 
