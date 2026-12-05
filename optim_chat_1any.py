@@ -5,17 +5,20 @@ import pandas as pd
 
 #definiexio els vecotrs unitaris
 q=np.pi/180 #factor per passar de graus a radiants
-e=23.44*q #angle que està rotada la terra
+e=0
+#23.44*q #angle que està rotada la terra
 mhu=1.99*10**(-7) #velocitat terra respecta el sol s
 theta=7.2722*10**(-5) #velocitat angular que es mou la terra respecte ella mateixa s
-beta=41.50157*q #angle de latitiud
-alfa=np.linspace(0,np.pi/4,50)
-eta=np.linspace(0,np.pi/4,50)
-gamma=2.1038*q #angle de longitud
+beta=0
+#41.50157*q #angle de latitiud
+alfa=np.linspace(0,np.pi,50)
+eta=np.linspace(0,np.pi*2,50)
+gamma=0
+#2.1038*q #angle de longitud
 rt=6387*10**(3)
 rs= 109*rt
 
-NP = 30          # instants de sol que calculem per cada dia
+NP = 3         # instants de sol que calculem per cada dia
 
 #tema de treure la nit
 dades = pd.read_csv("hore_sol.csv")
@@ -43,7 +46,11 @@ def r1(t,t0):
 
 r2=[np.cos(beta)*np.cos(gamma),np.cos(beta)*np.sin(gamma), np.sin(beta)]
 def n(x, y):
+    return([np.cos(x-beta)*np.cos(y-gamma),np.sin(x-beta)*np.cos(y-gamma),np.cos(x-beta)])
+'''
+def n(x, y):
     return([np.sin(x-beta)*np.cos(y-gamma),np.sin(x-beta)*np.sin(y-gamma),np.cos(x-beta)])
+'''
 
 # ---- instants de sol (minuts des del solstici): NP per dia, de la sortida a la posta ----
 instants = (minutsol[:, None] + np.linspace(0, 1, NP)[None, :]*min_duradadia[:, None]).ravel()
@@ -83,3 +90,30 @@ def actualitzar(moment):
 salt = 5                                                  # mostra 1 de cada 'salt' instants (1 = tots)
 animacio = FuncAnimation(fig3, actualitzar, frames=range(0, len(instants), salt), interval=30, blit=False)
 plt.show()
+
+# ---- energia solar acumulada durant tot l'any ----
+
+# Reorganitzem P: (dies, instants del dia, alfa, eta)
+P_dies = P.reshape(len(dades), NP, len(alfa), len(eta))
+
+# Només comptem la radiació que arriba frontalment
+P_dies = np.maximum(P_dies, 0)
+
+# Temps de cada instant de cada dia, en segons
+temps_dies = (
+    min_dia_sortida[:, None]
+    + np.linspace(0, 1, NP)[None, :] * min_duradadia[:, None]
+) * 60
+
+# Integra cada dia per separat
+E_dies = np.trapezoid(P_dies, x=temps_dies[:, :, None, None], axis=1)
+
+# Suma la contribució de tots els dies
+E = np.sum(E_dies, axis=0)
+
+# Busquem el màxim
+i, j = np.unravel_index(np.argmax(E), E.shape)
+
+print(f"Alfa òptima = {alfa[i]/q:.2f} graus")
+print(f"Eta òptima = {eta[j]/q:.2f} graus")
+print(f"Energia acumulada = {E[i,j]:.5e}")
