@@ -28,7 +28,7 @@ plt.rcParams.update({
 
 
 # Temps
-dt = 0.0001
+dt = 0.00001
 tmax = int(2*np.pi/dt) # una volta completa
 
 # Constants inicials
@@ -93,3 +93,7 @@ plt.axis("equal")
 plt.grid(True,linestyle="--",alpha=0.5)
 plt.legend(loc="center",bbox_to_anchor=(0.5, 0.3))
 plt.show()
+
+print(len(y1))
+
+
