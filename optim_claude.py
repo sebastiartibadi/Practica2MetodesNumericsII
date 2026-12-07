@@ -15,7 +15,8 @@ from scipy.optimize import minimize
 
 # ---------------- paràmetres ----------------
 q = np.pi / 180
-eps = 23.44 * q            # obliqüitat de l'eix terrestre
+eps = 0
+#23.44 * q            # obliqüitat de l'eix terrestre
 beta = 0
 #41.50157 * q        # latitud
 gamma = 0
