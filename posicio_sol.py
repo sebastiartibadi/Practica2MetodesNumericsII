@@ -31,10 +31,10 @@ colors = ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0
 colors2 = ["#245B7A", "#A87925", "#176B50", "#963F2B", "#895477", "#347B9E", "#A69A32", "#28245F", "#527F91", "#286F63", "#79456F", "#74732F"]
 mesos = ["Juliol", "Agost","Setembre", "Octubre", "Novembre", "Desembre","Gener", "Febrer", "Març", "Abril","Maig", "Juny"]
 
-file = open("r_RK-4_001.txt","r")
+file = open("r_RK-4_0001.txt","r")
 r = np.array(ast.literal_eval(str(file.read())))*152.100 * 10**9
 file.close()
-file = open("theta_RK-4_001.txt","r")
+file = open("theta_RK-4_0001.txt","r")
 th = np.array(ast.literal_eval(str(file.read())))
 file.close()
 
