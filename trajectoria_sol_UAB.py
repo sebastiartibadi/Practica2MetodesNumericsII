@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from RK4_0001 import y1, y3
+from RK4_00001 import y1, y3
 
 
 # Constants
