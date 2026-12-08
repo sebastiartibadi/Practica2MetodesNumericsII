@@ -2,12 +2,17 @@
 Angle òptim d'una placa solar fixa (inclinació i orientació) que maximitza
 l'energia rebuda al llarg d'un any.
 
-Model: cel serè, només radiació directa. Energia ∝ integral de max(n·s, 0)
-mentre el Sol és sobre l'horitzó. No es fa servir el CSV: la sortida i la posta
-del Sol surten de la pròpia geometria (s·up > 0).
+La simulació comença al SOLSTICI D'ESTIU (21 de juny), a les 00:00 de Greenwich
+(el Sol és a la longitud 180°). Amb aquest origen el vector cap al Sol no necessita
+cap fase: és exactament l'eq. (6) dels apunts amb th = −mhu·t i Omega = theta·t.
+
+      r' = R_z(-Omega) · R_y(e) · r ,    r = ( -cos th , sin th , 0 )
+  th    = angle orbital (th = 0 al solstici d'estiu)
+  Omega = angle de rotació de la Terra (Omega = 0 a t = 0)
+  e     = obliqüitat
 
 Angles de sortida:
-  alfa = inclinació de la placa respecte a la vertical (0° = horitzontal, 90° = vertical)
+  alfa = inclinació de la placa respecte al terra (0° = plana, 90° = vertical)
   eta  = azimut de la normal des del nord cap a l'est (180° = sud)
 """
 import numpy as np
@@ -15,16 +20,35 @@ from scipy.optimize import minimize
 
 # ---------------- paràmetres ----------------
 q = np.pi / 180
-eps = 0
-#23.44 * q            # obliqüitat de l'eix terrestre
+eps = 23.44 * q            # obliqüitat de l'eix terrestre
 beta = 0
 #41.50157 * q        # latitud
 gamma = 0
 #2.1038 * q         # longitud (est positiva)
 mhu = 2 * np.pi / (365.25 * 86400)    # velocitat angular orbital (rad/s)
-theta = 2 * np.pi / 86400             # rotació respecte al Sol, dia solar (rad/s)
+theta = 2 * np.pi / 86164.0905        # velocitat angular de rotació SIDERAL (rad/s)
+                                      # (= 2π/86400 + mhu: dia solar + deriva orbital)
+beta = 41.50157 * q                   # latitud
+gamma = 2.1038 * q                    # longitud (est positiva)
+
 DIES = 365
-DT = 300                   # pas de temps (s) -> 5 min
+DT = 300                              # pas de temps (s) -> 5 min
+
+
+# ---------------- vector cap al Sol (eq. 6 dels apunts) ----------------
+def r1(t):
+    """Vector unitari cap al Sol en el sistema que rota amb la Terra.
+    t en s des del solstici d'estiu a les 00:00 de Greenwich.
+    Retorna un array de forma (3, N), com al codi original."""
+    t = np.asarray(t, dtype=float)
+    th = -mhu * t        # angle orbital: decreix perquè el Sol avanci cap a l'est entre les estrelles
+    Om = theta * t       # angle de rotació de la Terra
+    return np.array([
+        -np.cos(th) * np.cos(e) * np.cos(Om) + np.sin(th) * np.sin(Om),
+        np.cos(th) * np.cos(e) * np.sin(Om) + np.sin(th) * np.cos(Om),
+        np.cos(th) * np.sin(e)
+    ])
+
 
 # ---------------- base local (amunt, est, nord) ----------------
 up = np.array([np.cos(beta) * np.cos(gamma), np.cos(beta) * np.sin(gamma), np.sin(beta)])
@@ -40,15 +64,6 @@ def normal(alfa, eta):
             + np.cos(alfa)[..., None] * up)
 
 
-def sol(t):
-    """Vector unitari cap al Sol (sistema fix a la Terra). t en s des de les 00:00 del solstici d'hivern."""
-    h = theta * (t - 12 * 3600)                       # angle horari: 0 al migdia solar
-    delta = np.arcsin(-np.sin(eps) * np.cos(mhu * t))  # declinació del Sol
-    return np.stack([np.cos(delta) * np.cos(gamma - h),
-                     np.cos(delta) * np.sin(gamma - h),
-                     np.sin(delta)], axis=1)
-
-
 # ---------------- mapa d'energia anual (graella gruixuda) ----------------
 alfa = np.linspace(0, np.pi / 2, 91)                    # 1° de pas
 eta = np.linspace(0, 2 * np.pi, 360, endpoint=False)    # 1° de pas
@@ -59,7 +74,7 @@ E = np.zeros(F.shape)
 S_sobre_horitzo = []                                    # per al refinament posterior
 for d in range(DIES):
     t = d * 86400 + np.arange(0, 86400, DT)
-    s = sol(t)
+    s = r1(t).T                                         # (N, 3)
     s = s[s @ up > 0]                                   # només Sol sobre l'horitzó
     S_sobre_horitzo.append(s)
     E += np.maximum(np.einsum("ijk,tk->tij", nvec, s), 0).sum(axis=0) * DT
@@ -79,10 +94,9 @@ res = minimize(menys_energia, x0=[alfa[i], eta[j]], method="Nelder-Mead",
 a_opt, e_opt = res.x[0] / q, res.x[1] / q % 360
 E_opt = -res.fun
 
-# Referència: placa horitzontal i vertical cap al sud
 E_horit = np.maximum(S @ up, 0).sum() * DT
 
-print(f"Refinat:   alfa òptima = {a_opt:.2f}° respecte a la vertical (inclinació)")
+print(f"Refinat:   alfa òptima = {a_opt:.2f}° respecte al terra (inclinació)")
 print(f"           eta  òptima = {e_opt:.2f}° des del nord (180° = sud)")
 print(f"Energia (unitats de cos·s) = {E_opt:.5e}")
 print(f"Guany respecte a placa horitzontal: {100 * (E_opt / E_horit - 1):.1f} %")
@@ -98,5 +112,5 @@ if __name__ == "__main__":
     ax.set_ylabel("alfa: inclinació (°)")
     ax.set_title("Energia anual relativa segons l'orientació de la placa")
     fig.colorbar(m, label="E / E màx")
-    fig.savefig("mapa_energia.png", dpi=150, bbox_inches="tight")
-    print("Mapa guardat a mapa_energia.png")
+    fig.savefig("mapa_energia_solstici_r1.png", dpi=150, bbox_inches="tight")
+    print("Mapa guardat a mapa_energia_solstici_r1.png")

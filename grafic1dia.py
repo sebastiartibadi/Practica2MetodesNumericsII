@@ -9,8 +9,8 @@ e=23.44*q #angle que està rotada la terra
 mhu=1.99*10**(-7) #velocitat terra respecta el sol s
 theta=7.2722*10**(-5) #velocitat angular que es mou la terra respecte ella mateixa s
 beta=41.50157*q #angle de latitiud
-alfa=np.linspace(0,np.pi/4,50)
-eta=np.linspace(0,np.pi/4,50)
+alfa=np.linspace(0,np.pi,50)
+eta=np.linspace(0,np.pi*2,50)
 gamma=2.1038*q #angle de longitud
 temps= np.linspace(0,3600*24,24*60)
 rt=6387*10**(3)
@@ -79,8 +79,6 @@ for k in dia:
             
 
 potencia_vector = np.array(potencia_vector)
-print(np.max(potencia_vector[:, 2]))
-print(np.min(potencia_vector[:, 2]))
 
 P = potencia_vector[:, 2].reshape(len(instants), len(alfa), len(eta))
 
