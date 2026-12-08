@@ -44,9 +44,8 @@ T = 365.256 * 24 * 3600  # Volta al sol (s)
 epsilon = np.radians(23.43578) # Inclinació Terra (rad)
 
 omega = 2*np.pi / (23.9344696*60*60) # Rotació Terra (rad/s) (1 dia = 23.9344696 hores)
-omega_0 = 0.0 # Angle inicial (cap a on està mirant la Terra a t = 0)
 t = np.linspace(0, T, N) # Tots el temps separat en N punts
-Omega = omega * t + omega_0 
+Omega = omega * t
 
 # Vector posició Sol (1 any sencer)
 sx , sy, sz = [], [], []
