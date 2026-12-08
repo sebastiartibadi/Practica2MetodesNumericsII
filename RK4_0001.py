@@ -93,3 +93,7 @@ plt.axis("equal")
 plt.grid(True,linestyle="--",alpha=0.5)
 plt.legend(loc="center",bbox_to_anchor=(0.5, 0.3))
 plt.show()
+
+print(len(y1))
+
+

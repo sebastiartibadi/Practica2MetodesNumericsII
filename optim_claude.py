@@ -20,7 +20,11 @@ from scipy.optimize import minimize
 
 # ---------------- paràmetres ----------------
 q = np.pi / 180
-e = 23.44 * q                         # obliqüitat (angle d'inclinació de l'eix)
+eps = 23.44 * q            # obliqüitat de l'eix terrestre
+beta = 0
+#41.50157 * q        # latitud
+gamma = 0
+#2.1038 * q         # longitud (est positiva)
 mhu = 2 * np.pi / (365.25 * 86400)    # velocitat angular orbital (rad/s)
 theta = 2 * np.pi / 86164.0905        # velocitat angular de rotació SIDERAL (rad/s)
                                       # (= 2π/86400 + mhu: dia solar + deriva orbital)
