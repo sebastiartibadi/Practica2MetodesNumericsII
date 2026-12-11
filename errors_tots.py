@@ -21,8 +21,8 @@ plt.rcParams.update({
     "font.size": 16,
     "axes.labelsize": 24,
     "axes.titlesize": 24,
-    "xtick.labelsize": 13,
-    "ytick.labelsize": 13,
+    "xtick.labelsize": 15,
+    "ytick.labelsize": 15,
     "legend.fontsize": 22,
 })
 
@@ -107,31 +107,33 @@ dies0001 = np.arange(len(r_rk20001))*0.0001*t0/(24*60*60)
 # r
 fig, ax = plt.subplots(figsize=(13, 8))
 
-plt.plot(dies001, err_r_rk2001, linestyle="-", color="#CC4337",linewidth=1.5, zorder=3, label=r"RK-2 $\Delta t = $0,001")
-plt.plot(dies0001, err_r_rk20001, linestyle="-", color="#F5DA2C",linewidth=1.5, zorder=3, label=r"RK-2 $\Delta t = $0,0001")
-plt.plot(dies001, err_r_rk4001, linestyle="-", color="#419F42",linewidth=1.5, zorder=3, label=r"RK-4 $\Delta t = $0,001")
-plt.plot(dies0001, err_r_rk40001, linestyle="-", color="#55A3BD",linewidth=1.5, zorder=3, label=r"RK-4 $\Delta t = $0,0001")
+plt.plot(dies001, err_r_rk2001, linestyle="-", color="#D55E00",linewidth=2.5, zorder=3, label=r"RK-2 $\Delta t = $0.001")
+plt.plot(dies0001, err_r_rk20001, linestyle="-", color="#E69F00",linewidth=2.5, zorder=3, label=r"RK-2 $\Delta t = $0.0001")
+plt.plot(dies001, err_r_rk4001, linestyle="-", color="#0072B2",linewidth=2.5, zorder=3, label=r"RK-4 $\Delta t = $0.001")
+plt.plot(dies0001, err_r_rk40001, linestyle="-", color="#009E73",linewidth=2.5, zorder=3, label=r"RK-4 $\Delta t = $0.0001")
 
 plt.grid(True, linestyle="--", color="gray", alpha=0.25, linewidth=0.3)
-plt.title("Error absolut respecte la funció analítica", pad=12)
 plt.xlabel("Temps (dies)")
 plt.ylabel(r"|$\Delta$r| (m)")
 plt.legend(loc="center",bbox_to_anchor=(0.3, 0.43))
 ax.set_yscale('log')
+ax.tick_params(which='both', direction='in', top=True, right=True)
+plt.savefig("er_r.png", dpi=300)
 plt.show()
 
 # theta
 fig, ax = plt.subplots(figsize=(13, 8))
 
-plt.plot(dies001, err_th_rk2001, linestyle="-", color="#CC4337",linewidth=1.5, zorder=3, label=r"RK-2 $\Delta t = $0,001")
-plt.plot(dies0001, err_th_rk20001, linestyle="-", color="#F5DA2C",linewidth=1.5, zorder=3, label=r"RK-2 $\Delta t = $0,0001")
-plt.plot(dies001, err_th_rk4001, linestyle="-", color="#419F42",linewidth=1.5, zorder=3, label=r"RK-4 $\Delta t = $0,001")
-plt.plot(dies0001, err_th_rk40001, linestyle="-", color="#55A3BD",linewidth=1.5, zorder=3, label=r"RK-4 $\Delta t = $0,0001")
+plt.plot(dies001, err_th_rk2001, linestyle="-", color="#D55E00", linewidth=2.5, zorder=3, label=r"RK-2 $\Delta t = $0.001")
+plt.plot(dies0001, err_th_rk20001, linestyle="-", color="#E69F00", linewidth=2.5, zorder=3, label=r"RK-2 $\Delta t = $0.0001")
+plt.plot(dies001, err_th_rk4001, linestyle="-", color="#0072B2", linewidth=2.5, zorder=3, label=r"RK-4 $\Delta t = $0.001")
+plt.plot(dies0001, err_th_rk40001, linestyle="-", color="#009E73", linewidth=2.5, zorder=3, label=r"RK-4 $\Delta t = $0.0001")
 
 plt.grid(True, linestyle="--", color="gray", alpha=0.25, linewidth=0.3)
-plt.title("Error absolut respecte la funció analítica", pad=12)
 plt.xlabel("Temps (dies)")
 plt.ylabel(r"|$\Delta \theta$| (rad)")
 plt.legend(loc="center",bbox_to_anchor=(0.7, 0.2))
 ax.set_yscale('log')
+ax.tick_params(which='both', direction='in', top=True, right=True)
+plt.savefig("er_th.png", dpi=300)
 plt.show()
