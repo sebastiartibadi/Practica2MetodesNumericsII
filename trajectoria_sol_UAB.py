@@ -70,7 +70,7 @@ h_hivern, angle_hivern = altura_azimut(s_hivern)
 h_estiu, angle_estiu = altura_azimut(s_estiu)
 
 h, a = altura_azimut(s_total)
-plt.plot(h,a)
+plt.plot(a,h)
 plt.show()
 exit()
 plt.plot(angle_hivern, h_hivern, label ='hivern')
