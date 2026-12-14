@@ -28,7 +28,7 @@ plt.rcParams.update({
 
 
 # Temps
-dt = 0.00001
+dt = 0.0001
 tmax = int(2*np.pi/dt) # una volta completa
 
 # Constants inicials

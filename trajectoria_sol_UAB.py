@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from RK4_0001 import y1, y3
+from RK4_00001 import y1, y3
 
 
 # Constants
@@ -71,6 +71,7 @@ h_estiu, angle_estiu = altura_azimut(s_estiu)
 
 h, a = altura_azimut(s_total)
 plt.plot(a,h)
+plt.ylim(0,80)
 plt.show()
 exit()
 plt.plot(angle_hivern, h_hivern, label ='hivern')

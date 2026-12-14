@@ -107,10 +107,10 @@ ya = np.array(r_a001)*np.sin(th_a001)
 # Òrbita
 plt.figure(figsize=(10,8))
 
-plt.plot(x2001,y2001,linestyle="-",lw=6, color="#CC4337",label=r"RK-2, $\Delta t = 0,001$")
-plt.plot(x20001,y20001,linestyle="-",lw=5, color="#F5DA2C",label=r"RK-2, $\Delta t = 0,0001$")
-plt.plot(x4001,y4001,linestyle="-",lw=4, color="#419F42",label=r"RK-4, $\Delta t = 0,001$")
-plt.plot(x40001,y40001,linestyle="-",lw=3, color="#55A3BD",label=r"RK-4, $\Delta t = 0,0001$")
+plt.plot(x2001,y2001,linestyle="-",lw=6, color="#D55E00",label=r"RK-2, $\Delta t = 0.001$")
+plt.plot(x20001,y20001,linestyle="-",lw=5, color="#E69F00",label=r"RK-2, $\Delta t = 0.0001$")
+plt.plot(x4001,y4001,linestyle="-",lw=4, color="#0072B2",label=r"RK-4, $\Delta t = 0.001$")
+plt.plot(x40001,y40001,linestyle="-",lw=3, color="#009E73",label=r"RK-4, $\Delta t = 0.0001$")
 plt.plot(xa,ya,linestyle="--", color="#373737",label="Funció analítica")
 plt.scatter(0,0,color="orange",s=180,zorder=3)
 
@@ -120,7 +120,9 @@ plt.gca().yaxis.set_major_formatter(FuncFormatter(lambda y, _: f'{y*1e-11:.1f}')
 plt.ylabel(r"y ($\times 10^{11}$ m)")
 plt.axis("equal")
 plt.grid(True,linestyle="--",alpha=0.5)
-plt.legend(loc="center",bbox_to_anchor=(0.5, 0.25), fontsize=18)
+plt.legend(loc="center",bbox_to_anchor=(0.5, 0.28), fontsize=18)
+plt.tick_params(direction='in', top=True, right=True)
+plt.savefig("orbita.png", dpi=300)
 plt.show()
 
 
@@ -142,10 +144,10 @@ plt.show()
 # th
 fig, ax = plt.subplots(figsize=(13, 8))
 
-plt.plot(dies001, th_rk2001, linestyle="-", color="#CC4337",linewidth=1.5, zorder=3, label=r"RK-2 $\Delta t = $0,001")
-plt.plot(dies0001, th_rk20001, linestyle="-", color="#F5DA2C",linewidth=1.5, zorder=3, label=r"RK-2 $\Delta t = $0,0001")
-plt.plot(dies001, th_rk4001, linestyle="-", color="#419F42",linewidth=1.5, zorder=3, label=r"RK-4 $\Delta t = $0,001")
-plt.plot(dies0001, th_rk40001, linestyle="-", color="#55A3BD",linewidth=1.5, zorder=3, label=r"RK-4 $\Delta t = $0,0001")
+plt.plot(dies001, th_rk2001, linestyle="-", color="#D55E00",linewidth=1.5, zorder=3, label=r"RK-2 $\Delta t = $0,001")
+plt.plot(dies0001, th_rk20001, linestyle="-", color="#E69F00",linewidth=1.5, zorder=3, label=r"RK-2 $\Delta t = $0,0001")
+plt.plot(dies001, th_rk4001, linestyle="-", color="#0072B2",linewidth=1.5, zorder=3, label=r"RK-4 $\Delta t = $0,001")
+plt.plot(dies0001, th_rk40001, linestyle="-", color="#009E73",linewidth=1.5, zorder=3, label=r"RK-4 $\Delta t = $0,0001")
 plt.plot(dies0001, th_a0001, linestyle="--", color="#373737",linewidth=1.5, zorder=3, label=r"Funció analítica")
 
 plt.grid(True, linestyle="--", color="gray", alpha=0.25, linewidth=0.3)
