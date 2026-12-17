@@ -1,0 +1,111 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import ast
+from datetime import datetime
+
+
+file = open("r_RK-4_0001.txt","r")
+r = np.array(ast.literal_eval(str(file.read())))*152.100 * 10**9
+file.close()
+file = open("theta_RK-4_0001.txt","r")
+th = np.array(ast.literal_eval(str(file.read())))
+file.close()
+
+
+dt = 0.0001
+tmax = int(2*np.pi/dt)
+t = np.linspace(0, 365*24*3600,tmax)
+
+N = len(r) # Numero de punts
+T = 365.256 * 24 * 3600  # Volta al sol (s)
+
+epsilon = np.radians(23.43578) # Inclinació Terra (rad)
+
+omega = 2*np.pi / (23.9344696*60*60) # Rotació Terra (rad/s) (1 dia = 23.9344696 hores)
+t = np.linspace(0, T, N) # Tots el temps separat en N punts
+Omega = omega * t
+
+# Vector posició Sol (1 any sencer)
+sx , sy, sz = [], [], []
+
+sx = r*(-np.cos(th)*np.cos(epsilon)*np.cos(Omega)- np.sin(th)*np.sin(Omega))
+
+sy = r*(np.cos(th)*np.cos(epsilon)*np.sin(Omega)- np.sin(th)*np.cos(Omega))
+
+sz = r*np.cos(th)*np.sin(epsilon)
+
+# vector s(t) = [ sx(t) , sy(t) , sz(t) ]
+si = np.column_stack((sx, sy, sz)) 
+
+# Coordenades Facultat de Física
+lat = np.radians(41.501096)  # Latitud
+lon = np.radians(2.109157)   # Longitud (positiva cap a l'est)
+
+
+# Vectors locals
+
+e_E = np.array([-np.sin(lon),np.cos(lon),0]) # Est
+
+e_N = np.array([-np.sin(lat)*np.cos(lon),-np.sin(lat)*np.sin(lon),np.cos(lat)]) # Nord
+
+e_Z = np.array([np.cos(lat)*np.cos(lon),np.cos(lat)*np.sin(lon),np.sin(lat)]) # Zenit 
+
+# Projecció
+
+s_E = np.dot(si, e_E)
+s_N = np.dot(si, e_N)
+s_Z = np.dot(si, e_Z)
+
+s = np.column_stack((s_E,s_N,s_Z))
+
+
+h = np.degrees(np.arctan2(s_Z,np.sqrt(s_E**2 + s_N**2)))
+
+s_dia = s[h >= 0]
+
+s_dia_n = []
+
+for i in range(len(s_dia)):
+    s_dia_n.append(s_dia[i]/np.linalg.norm(s_dia[i]))
+
+
+
+
+
+def n(th, ph): return([np.sin(th)*np.cos(ph),np.sin(th)*np.sin(ph),np.cos(th)])
+
+th = np.linspace(0,np.pi/2, 50)
+ph = np.linspace(0,2*np.pi, 50)
+
+angles = []
+
+sigma = 5.670400*10**-8 # Constant Stefan-Boltzman
+Ts = 5772 #K
+R = 695700 *10**3 #m
+A = 2 #m^2
+S = sigma*(Ts**4)*(R**2)
+
+
+PT = []
+
+for thi in th:
+    for phi in ph:
+        v = np.dot(s_dia_n, n(thi, phi)) # Cos(th)
+        v = np.maximum(v, 0)
+        P=(S*v/np.linalg.norm(s_dia, axis=1)**2)
+        PT.append(P)
+        punt = [np.degrees(thi), np.degrees(phi), np.sum(P)]
+        angles.append(punt)
+
+angles = np.array(angles)
+
+for i in range(len(PT)):
+    print(max(PT[i]))
+
+plt.scatter(angles[:,1], angles[:,0], c=(angles[:,2]), cmap="turbo")
+plt.colorbar(label="v")
+
+plt.xlabel(r"$\phi$ (rad)")
+plt.ylabel(r"$\theta$ (rad)")
+
+plt.show()

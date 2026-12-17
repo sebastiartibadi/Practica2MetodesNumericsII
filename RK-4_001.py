@@ -27,9 +27,6 @@ plt.rcParams.update({
 })
 
 
-# Temps
-dt = 0.001
-tmax = int(2*np.pi/dt) # una volta completa
 
 # Constants inicials
 G = 6.67430*10**(-11) # m3/(kg*s2)
@@ -44,6 +41,14 @@ r0 = 1 # r/ri
 v0 = 0 # En el punt de r màxim, la velocitat radial és 0
 theta0 = 0 # comencem a theta 0
 w0 = (ri/(G*M))**(1/2)*vi # (r0/GM)**1/2 * vi
+
+# Temps
+dt = 0.0001
+
+a = 1/(2/ri - vi**2/(G*M))
+T = 2*np.pi*(a/ri)**(3/2)
+
+tmax = int(T/dt)
 
 y1 = [r0] # r
 y2 = [v0] # r'
