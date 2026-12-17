@@ -43,7 +43,7 @@ theta0 = 0 # comencem a theta 0
 w0 = (ri/(G*M))**(1/2)*vi # (r0/GM)**1/2 * vi
 
 # Temps
-dt = 0.0001
+dt = 0.001
 
 a = 1/(2/ri - vi**2/(G*M))
 T = 2*np.pi*(a/ri)**(3/2)

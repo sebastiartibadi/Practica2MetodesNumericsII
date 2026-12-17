@@ -13,7 +13,11 @@ n = a**(-3/2) # Moviment mitjà adimensional
 
 # Temps
 dt = 0.001
-tmax = int(2*np.pi/dt)
+
+ai = 1/(2/ri - vi**2/(G*M))
+Ti = 2*np.pi*(ai/ri)**(3/2)
+
+tmax = int(Ti/dt)
 
 # Punts per als RK amb dt = 0,001
 tau = np.arange(tmax+1)*dt 
