@@ -69,9 +69,6 @@ for i in range(len(s_dia)):
     s_dia_n.append(s_dia[i]/np.linalg.norm(s_dia[i]))
 
 
-
-
-
 def n(th, ph): return([np.sin(th)*np.cos(ph),np.sin(th)*np.sin(ph),np.cos(th)])
 
 th = np.linspace(0,np.pi/2, 50)
@@ -82,28 +79,34 @@ angles = []
 sigma = 5.670400*10**-8 # Constant Stefan-Boltzman
 Ts = 5772 #K
 R = 695700 *10**3 #m
-A = 2 #m^2
+A = 2 # m^2
 S = sigma*(Ts**4)*(R**2)
 
 
-PT = []
+rendiment = 0.2
 
 for thi in th:
     for phi in ph:
         v = np.dot(s_dia_n, n(thi, phi)) # Cos(th)
         v = np.maximum(v, 0)
-        P=(S*v/np.linalg.norm(s_dia, axis=1)**2)
-        PT.append(P)
-        punt = [np.degrees(thi), np.degrees(phi), np.sum(P)]
+        I=(S*v/np.linalg.norm(s_dia, axis=1)**2)
+        Imax = np.minimum(I,1000)
+        ET = rendiment*np.sum(Imax)*A*t[1]/(3600 * 1000) # kWh
+        punt = [np.degrees(thi), np.degrees(phi), ET]
         angles.append(punt)
 
 angles = np.array(angles)
 
-for i in range(len(PT)):
-    print(max(PT[i]))
+indexImax = np.argmax(angles[:,2])
+tho = angles[indexImax][0]
+pho = angles[indexImax][1]
+print(f"La possició òptima és theta: {angles[indexImax][0]}, phi: {angles[indexImax][1]}")
+print(f"L'energia total: {angles[indexImax][2]} kWh")
 
-plt.scatter(angles[:,1], angles[:,0], c=(angles[:,2]), cmap="turbo")
-plt.colorbar(label="v")
+plt.scatter(angles[:,1], angles[:,0], c=(angles[:,2]), cmap="inferno")
+plt.colorbar(label="Energia generada 1 any (kWh)")
+plt.scatter(pho, tho,marker="x", s=100, color="black")
+
 
 plt.xlabel(r"$\phi$ (rad)")
 plt.ylabel(r"$\theta$ (rad)")
