@@ -50,7 +50,7 @@ Omega = omega * t
 # Vector posició Sol (1 any sencer)
 sx , sy, sz = [], [], []
 
-sx = r*(-np.cos(th)*np.cos(epsilon)*np.cos(Omega)- np.sin(tho)*np.sin(Omega))
+sx = r*(-np.cos(th)*np.cos(epsilon)*np.cos(Omega)- np.sin(th)*np.sin(Omega))
 
 sy = r*(np.cos(th)*np.cos(epsilon)*np.sin(Omega)- np.sin(th)*np.cos(Omega))
 

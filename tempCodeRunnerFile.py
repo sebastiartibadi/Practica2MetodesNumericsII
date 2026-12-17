@@ -1,1 +1,1 @@
-e
+dels dos c
