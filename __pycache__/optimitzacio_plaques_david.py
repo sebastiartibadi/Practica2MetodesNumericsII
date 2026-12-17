@@ -34,11 +34,11 @@ alfa = np.linspace(0,np.pi/2,46)
 eta = np.linspace(0,2*np.pi,73)
 
 # RK-4 dt = 0,0001
-file = open("r_RK-4_0001.txt","r")
+file = open("r_RK4_0001.txt","r")
 radi = np.array(ast.literal_eval(str(file.read())))*ri
 file.close()
 
-file = open("theta_RK-4_0001.txt","r")
+file = open("theta_RK4_0001.txt","r")
 theta = np.array(ast.literal_eval(str(file.read())))
 file.close()
 
