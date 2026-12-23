@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
+import json
 
 # Font dels gràfics (Times New Roman)
 plt.rcParams["font.family"] = "serif"
@@ -33,7 +34,8 @@ M = 1.989*10**30 # kg
 ri = 152.100 * 10**9 # m
 vi = 29.29*10**3 # m/s tangencial
 thetai = 0 # rad
-MT, ML = 5.972e24, 7.342e22
+MT = 5.972*10**24 
+ML=7.342*10**22
 muT, muL = MT/M, ML/M
 
 
@@ -42,7 +44,8 @@ r0 = 1 # r/ri
 v0 = 0 # En el punt de r màxim, la velocitat radial és 0
 theta0 = 0 # comencem a theta 0
 w0 = (ri/(G*M))**(1/2)*vi # (r0/GM)**1/2 * vi
-d0 = 384.4e6 
+d_ap = 405500*10**3    # m, distància a l'apogeu (NASA)
+v_ap = 970       # m/s, velocitat a l'apogeu (NASA)
 # Temps
 dt = 0.001
 
@@ -51,19 +54,17 @@ T = 2*np.pi*(a/ri)**(3/2)
 
 tmax = int(T/dt)
 
-d = d0/ri
-vrel = np.sqrt((muT + muL)/d)
-fL = ML/(MT + ML)
+d = d_ap/ri #normalitzo la distancia terra-lluna
+vrel = (ri/(G*M))**0.5 * v_ap #normalitzar la velocitat relativa
+fL = ML/(MT + ML) #posició CM
+
+#Llista de condicions inicials, on anirem posant els valors
 
 rT = np.array([[1 - fL*d, 0.0]])
 vT = np.array([[0.0, w0 - fL*vrel]])
 rL = np.array([[1 + (1 - fL)*d, 0.0]])
 vL = np.array([[0.0, w0 + (1 - fL)*vrel]])
 
-y1 = [r0] # r
-y2 = [v0] # r'
-y3 = [theta0] # theta
-y4 = [w0] # theta'
 
 def f(rT, vT, rL, vL, muL=muL, muT=muT):
     dif = rL - rT
@@ -71,9 +72,6 @@ def f(rT, vT, rL, vL, muL=muL, muT=muT):
     aL=-rL/np.linalg.norm(rL)**3-muT*dif/np.linalg.norm(dif)**3
     return[vT, aT,vL,aL]
 
-
-# f(t,y(t))
-def h(y1,y2,y3,y4): return [y2,y1*y4**2-1/(y1**2),y4,-2*y2*y4/y1]
 
 # RK-2
 for t in range(tmax):
@@ -85,16 +83,42 @@ for t in range(tmax):
     rL = np.append(rL, [rL[t]+K2[2]], axis=0)
     vL = np.append(vL, [vL[t]+K2[3]], axis=0)
 
-rT = np.array(rT)
-rL = np.array(rL)
+#Separem els valors en les dues components de cada vector
 
-xT = rT[:, 0]
-yT = rT[:, 1]
+xT = rT[:, 0] #posició x terra
+yT = rT[:, 1]#posició y terra
 
-xL = rL[:, 0]
-yL = rL[:, 1]
+xL = rL[:, 0] #posició x lluna
+yL = rL[:, 1] #posició y lluna
 
-xT, yT = rT[:,0]*ri, rT[:,1]*ri
+xT, yT = rT[:,0]*ri, rT[:,1]*ri #dimensionalitzar terra
+
+
+# Llegir les dades sense Lluna
+with open("r_RK-2_001.txt") as fitxer:
+    r = np.array(json.load(fitxer))
+with open("theta_RK-2_001.txt") as fitxer:
+    theta = np.array(json.load(fitxer))
+
+xs = r*np.cos(theta)
+ys = r*np.sin(theta)
+
+
+# Distància entre la Terra amb Lluna i sense, en km
+dif = np.hypot(rT[:,0] - xs, rT[:,1] - ys)*ri/1e3
+dif_rel = np.hypot((rT[:,0] - xs), (rT[:,1] - ys))/r
+dies = np.arange(len(dif))*dt*np.sqrt(ri**3/(G*M))/86400
+
+plt.figure(figsize=(10, 6))
+plt.plot(dies, dif_rel*100)
+plt.xlabel("Temps (dies)")
+plt.ylabel("Diferència (km)")
+plt.show()
+
+exit()
+
+
+
 xr, yr = (rL[:,0]-rT[:,0])*ri, (rL[:,1]-rT[:,1])*ri   # Lluna respecte de la Terra
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 7))
@@ -127,34 +151,3 @@ ax2.legend(loc="upper right", fontsize=16)
 
 plt.tight_layout()
 plt.show()
-
-
-'''
-# Guardar r en 1a volta
-with open("rlluna_RK-2_001.txt", "w") as output:
-    output.write(str(y1))
-
-# Guardar theta en 1a volta
-with open("rlluna-2_001.txt", "w") as output:
-    output.write(str(y3))
-
-# Coordenades cartesianes desnormalitzat
-x = np.array(y1)*np.cos(y3)*ri
-y = np.array(y1)*np.sin(y3)*ri
-
-# Gràfica
-plt.figure(figsize=(10,8))
-
-plt.plot(x,y,linestyle="--", color="#333333",label="Òrbita de la Terra")
-plt.scatter(0,0,color="orange",s=180,label="Sol",zorder=3)
-plt.scatter(x[0],y[0],color="#41D1DC",s=35,label="Posició inicial",zorder=3)
-
-plt.gca().xaxis.set_major_formatter(FuncFormatter(lambda y, _: f'{y*1e-11:.1f}'))
-plt.xlabel(r"x ($\times 10^{11}$ m)")
-plt.gca().yaxis.set_major_formatter(FuncFormatter(lambda y, _: f'{y*1e-11:.1f}'))
-plt.ylabel(r"y ($\times 10^{11}$ m)")
-plt.axis("equal")
-plt.grid(True,linestyle="--",alpha=0.5)
-plt.legend(loc="center",bbox_to_anchor=(0.5, 0.3))
-plt.show()
-'''
