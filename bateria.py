@@ -360,12 +360,33 @@ for Bmax in C:
 
     S.append(Si)
 
+# Autosuficiència per a 0, 10 i 20 kWh
+capacitats = [0,10,20]
+autosuf = []
+
+for Bmax in capacitats:
+
+    B, xarxa, excedent = bateria(Bmax)
+
+    Si = 100*(1-np.sum(xarxa)/np.sum(consum))
+    autosuf.append(Si)
+
+    print(f"Bateria de {Bmax} kWh: {Si:.4f}%")
+
+# Millora de l'autosuficiència
+print(f"Millora de 0 a 10 kWh: {autosuf[1]-autosuf[0]:.4f} punts percentuals")
+print(f"Millora de 10 a 20 kWh: {autosuf[2]-autosuf[1]:.4f} punts percentuals")
 
 # GRÀFIC DE L’AUTOSUFICIÈNCIA
 
 plt.figure(figsize=(12,7))
 
-plt.plot(C,S,color="#0072B2",lw=2)
+# Fer linies i punt dels 10 kWh
+plt.scatter(10,autosuf[1],color="#FFC11C",s=70,zorder=3)
+plt.vlines(10,0,autosuf[1],color="#D55E00",ls="--",lw=2)
+plt.hlines(autosuf[1],0,10,color="#D55E00",ls="--",lw=2)
+
+plt.plot(C,S,color="#0072B2",lw=2.5)
 
 plt.xlabel("Capacitat de la bateria (kWh)")
 plt.ylabel("Autosuficiència (%)")

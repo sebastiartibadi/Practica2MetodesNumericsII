@@ -20,11 +20,11 @@ plt.rcParams.update({
     "figure.subplot.hspace": 0.2,
 
     # Mida de les fonts
-    "font.size": 16,
-    "axes.labelsize": 24,
-    "axes.titlesize": 24,
-    "xtick.labelsize": 15,
-    "ytick.labelsize": 15,
+    "font.size": 22,
+    "axes.labelsize": 30,
+    "axes.titlesize": 30,
+    "xtick.labelsize": 23,
+    "ytick.labelsize": 23,
     "legend.fontsize": 22,
 })
 
@@ -133,10 +133,12 @@ print(f"L'energia total: {angles[indexImax][2]} kWh")
 plt.figure(figsize=(10,8))
 plt.scatter(angles[:,1], angles[:,0],c=angles[:,2], marker="s",cmap="inferno", s=100)
 
-plt.colorbar(label="Energia generada 1 any (kWh)")
+cbar = plt.colorbar()
+cbar.set_label("Energia anual (kWh)", fontsize=26)
+cbar.ax.tick_params(labelsize=22)
 plt.scatter(pho, tho,marker="x", s=100, color="black")
 plt.tick_params(which='both', direction='in', top=True, right=True)
-plt.xlabel(r"$\phi$ (rad)")
-plt.ylabel(r"$\theta$ (rad)")
+plt.xlabel(r"$\phi$ (º)")
+plt.ylabel(r"$\theta$ (º)")
 
 plt.show()

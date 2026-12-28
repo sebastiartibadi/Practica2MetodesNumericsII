@@ -19,11 +19,11 @@ plt.rcParams.update({
     "figure.subplot.hspace": 0.2,
 
     # Mida de les fonts
-    "font.size": 16,
-    "axes.labelsize": 24,
-    "axes.titlesize": 24,
-    "xtick.labelsize": 13,
-    "ytick.labelsize": 13,
+    "font.size": 22,
+    "axes.labelsize": 30,
+    "axes.titlesize": 30,
+    "xtick.labelsize": 23,
+    "ytick.labelsize": 23,
     "legend.fontsize": 22,
 })
 
@@ -120,7 +120,7 @@ plt.gca().yaxis.set_major_formatter(FuncFormatter(lambda y, _: f'{y*1e-11:.1f}')
 plt.ylabel(r"y ($\times 10^{11}$ m)")
 plt.axis("equal")
 plt.grid(True,linestyle="--",alpha=0.5)
-plt.legend(loc="center",bbox_to_anchor=(0.5, 0.28), fontsize=18)
+plt.legend(loc="center",bbox_to_anchor=(0.5, 0.3), fontsize=22)
 plt.tick_params(direction='in', top=True, right=True)
 plt.savefig("orbita.png", dpi=300)
 plt.show()
