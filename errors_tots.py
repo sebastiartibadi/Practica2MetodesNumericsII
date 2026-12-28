@@ -18,12 +18,12 @@ plt.rcParams.update({
     "figure.subplot.hspace": 0.2,
 
     # Mida de les fonts
-    "font.size": 26,
+    "font.size": 24,
     "axes.labelsize": 36,
     "axes.titlesize": 36,
-    "xtick.labelsize": 28,
-    "ytick.labelsize": 28,
-    "legend.fontsize": 26,
+    "xtick.labelsize": 26,
+    "ytick.labelsize": 26,
+    "legend.fontsize": 28,
 })
 
 # Paleta de colors:
