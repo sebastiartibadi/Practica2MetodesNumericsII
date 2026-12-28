@@ -221,6 +221,5 @@ plt.tight_layout()
 
 # Guardem els dos formats a la mateixa carpeta que el programa
 carpeta = Path(__file__).resolve().parent
-plt.savefig(carpeta/"interpolacio_trapezis.pdf")
 plt.savefig(carpeta/"interpolacio_trapezis.png",dpi=600)
 plt.show()
